@@ -1,3 +1,4 @@
+
 -- Neoscroll
 require('neoscroll').setup({
 	hide_cursor = false,
@@ -5,3 +6,4 @@ require('neoscroll').setup({
 	easing = 'quadratic',
 	duration_multiplier = 0.30,
 })
+

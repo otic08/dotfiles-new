@@ -1,35 +1,21 @@
--- Catppuccin flavors: catppuccin-latte, catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha
+-- Kanagawa Colorscheme
+require('kanagawa').setup({
+	colors = {
+		theme = {
+			all = {
+				ui = {
+					bg_gutter = "none"
+				}
+			}
+		}
+	}
+})
+-- vim.cmd('colorscheme kanagawa-wave')
+-- Guts Colorscheme
+vim.opt.background = "dark"
+vim.cmd.colorscheme("oxocarbon")
 
--- require("tokyonight").setup({
---    transparent = true,
--- })
-
--- vim.cmd([[colorscheme tokyonight-night]])
-
-require('catppuccin').setup {
-    flavour = "auto",
-    transparent_background = true, -- disables setting the background color.
-    integrations = {
-      barbecue = {
-        dim_dirname = true, -- directory name is dimmed by default
-        bold_basename = true,
-        dim_context = false,
-        alt_background = false,
-      },
-      blink_cmp = {
-        style = 'bordered',
-      },
-      lsp_saga = false,
-      mason = false,
-      neogit = true,
-      dap = true,
-      dap_ui = true,
-      which_key = false,
-      telescope = true,
-        }
-  }
-
-
-  vim.cmd.colorscheme "catppuccin-nvim"
-
+-- Rose pine Colorscheme
+require("rose-pine").setup()
+-- vim.cmd.colorscheme("rose-pine-dawn")
 

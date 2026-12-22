@@ -1,91 +1,47 @@
-vim.g.netrw_banner = 0
 
-vim.opt.termguicolors = true
-vim.opt.nu = true
-vim.opt.relativenumber = true
+-- Relative line numbers
+vim.o.relativenumber = true
+vim.o.number = true -- display absolute line number instead of 0
 
--- indentation
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-vim.opt.smartindent = false
-vim.opt.wrap = false
+-- Case-insensitive searching unless we use capital letters
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
--- backup and undo
+-- Raise dialog if you close unsaved buffer (prevent mistakes)
+vim.o.confirm = true
+
+-- Disable swap files to prevent annoying errors
 vim.opt.swapfile = false
-vim.opt.backup = false
-vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
-vim.opt.undofile = false
 
--- search
-vim.opt.inccommand = "split"
+-- Snappy escape
+vim.o.ttimeoutlen = 1
 
--- UI
-vim.opt.scrolloff = 8
-vim.opt.signcolumn = "yes"
-vim.opt.winblend = 10
-vim.opt.pumblend = 10
-
--- Transparency: make background transparent and survive colorscheme changes
-
-local function apply_transparency()
-    vim.cmd("highlight Normal guibg=none ctermbg=none")
-    vim.cmd("highlight NormalNC guibg=none ctermbg=none")
-    vim.cmd("highlight NonText guibg=none ctermbg=none")
-    vim.cmd("highlight SignColumn guibg=none ctermbg=none")
-    vim.cmd("highlight LineNr guibg=none ctermbg=none")
-end
-
--- aapply_transparency()
-
--- vim.api.nvim_create_autocmd("ColorScheme", {
---    callback = apply_transparency,
---})
-
--- folding
-vim.o.foldenable = true
-vim.o.foldmethod = "manual"
-vim.o.foldlevel = 99
-vim.o.foldcolumn = "0"
-
--- window splits
-vim.opt.splitright = true
-vim.opt.splitbelow = true
-
--- misc
---vim.opt.guicursor = ""
-vim.opt.isfname:append("@-@")
-vim.opt.updatetime = 50
-vim.opt.colorcolumn = "0"
-vim.opt.clipboard:append("unnamedplus")
-vim.opt.mouse = "a"
-
--- Hightlight yanking
-vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking (copying) text",
-    callback = function()
-        vim.hl.on_yank()
-    end,
-})
-
-
--- setting diagnostics
-local diagnostic_signs = {
-	[vim.diagnostic.severity.ERROR] = "☒",
-	[vim.diagnostic.severity.WARN] = "⚠",
-	[vim.diagnostic.severity.HINT] = "⚡",
-	[vim.diagnostic.severity.INFO] = "ⓘ",
-}
+-- Vim diagnostics
 vim.diagnostic.config({
-	signs = { text = diagnostic_signs },
-	virtual_text = true,
-	underline = true,
-	update_in_insert = false,
-	float = {
-		focusable = false,
-		style = "minimal",
-		border = "rounded",
-		source = true,
-	},
+	underline = false,       -- don't underline errors
+	severity_sort = true,    -- show most severe error first
+	update_in_insert = false, -- don't update while typing
+	float = { source = 'if_many' }, -- nicer look for floats and show source if multiple sources (ex. ruff and ty)
+	jump = { on_jump = true }, -- automatically open the diagnostic float if you jump with [d ]d
 })
+
+
+-- Highlight yanks
+vim.api.nvim_create_autocmd('TextYankPost', {
+	group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
+	callback = function() vim.highlight.on_yank({ timeout = 300 }) end,
+})
+
+
+-- Sync vim and system clipboards
+vim.schedule(function()
+	local is_ssh = vim.env.SSH_TTY or vim.env.SSH_CONNECTION
+
+	if is_ssh then
+		vim.g.clipboard = "osc52"
+		vim.opt.clipboard = ""
+	else
+		vim.g.clipboard = nil
+		vim.opt.clipboard = "unnamedplus"
+	end
+end)
