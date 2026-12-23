@@ -21,19 +21,22 @@ vim.pack.add({
   'https://github.com/mason-org/mason.nvim',
   'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',
   'https://github.com/NeogitOrg/neogit',
+  'https://github.com/lewis6991/gitsigns.nvim',
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },
   'https://github.com/igorlfs/nvim-dap-view',
   'https://github.com/JarnDev/autodap.nvim',
   'https://gitlab.com/david_wright/image-view.nvim',
   'https://gitlab.com/david_wright/nvim-dap-image',
   'https://github.com/theHamsta/nvim-dap-virtual-text',
-
+  'https://github.com/xheisenbugx/org.nvim',
+  'https://github.com/iamkarasik/sonarqube.nvim',
 })
 require('plugins.colorscheme')
 require('plugins.fzf')
 require('plugins.alpha')
 require('plugins.oil')
 require('plugins.git')
+require('plugins.gitsigns')
 require('plugins.blink')
 require('plugins.dap')
 require('plugins.markdown')
@@ -43,7 +46,7 @@ require('plugins.treesitter')
 -- require("plugins.rust")
 -- require("plugins.clangd")
 -- require("plugins.lsp")
--- require("plugins.sonarqube")
+require('plugins.sonarqube')
 -- require("plugins.formatting")
 -- require("plugins.dap")
 -- require("plugins.neotest")
@@ -62,9 +65,8 @@ require('plugins.neoscroll')
 -- require("plugins.telescope")
 -- require("plugins.fastapi")
 require('plugins.codediff')
--- require("plugins.gitsigns")
 -- require("plugins.neogit")
--- require("plugins.org")
+require('plugins.org')
 -- require("plugins.neo-tree")
 -- require("plugins.barbecue")
 -- require("plugins.go")

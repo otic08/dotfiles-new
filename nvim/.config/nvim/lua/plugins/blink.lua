@@ -6,12 +6,10 @@ require('blink.cmp').setup({
   },
 
   sources = {
-    -- default = { 'lsp', 'path', 'snippets', 'buffer', 'org' },
-
-    default = { 'lsp', 'path', 'buffer' },
-    -- providers = {
-    --     org = { name = "Org", module = "org.completion.blink" },
-    -- },
+    default = { 'lsp', 'path', 'snippets', 'buffer', 'org' },
+    providers = {
+      org = { name = 'Org', module = 'org.completion.blink' },
+    },
   },
 
   completion = {
